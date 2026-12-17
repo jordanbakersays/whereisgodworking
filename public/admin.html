@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="robots" content="noindex" />
+  <title>Admin · Where's God at Work?</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📍</text></svg>" />
+  <link rel="stylesheet" href="vendor/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin">
+  <header class="topbar">
+    <h1>Pin admin</h1>
+    <div class="top-actions">
+      <a class="top-link" href="./">View map</a>
+      <button class="top-link" id="logoutBtn" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <!-- Sign in -->
+  <section class="login" id="login">
+    <form id="loginForm" class="card">
+      <h2>Admin sign in</h2>
+      <p>Enter the admin password to review and remove pins.</p>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required />
+      <p class="err" id="loginErr" role="alert"></p>
+      <button class="btn wide big" type="submit">Sign in</button>
+    </form>
+  </section>
+
+  <!-- Admin view -->
+  <section class="panel" id="panel" hidden>
+    <div id="adminMap" aria-label="Map of all pins"></div>
+    <div class="list-wrap">
+      <div class="list-head">
+        <h2 id="count">Pins</h2>
+        <select id="filter" aria-label="Filter by category"></select>
+      </div>
+      <ul class="pin-list" id="list"></ul>
+    </div>
+  </section>
+
+  <dialog id="confirm">
+    <h2>Remove this pin?</h2>
+    <p id="confirmText"></p>
+    <div class="row2">
+      <button class="btn outline" id="cancelRemove">Keep it</button>
+      <button class="btn danger" id="doRemove">Remove</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/leaflet.js"></script>
+  <script src="categories.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

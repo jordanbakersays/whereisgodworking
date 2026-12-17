@@ -1,0 +1,21 @@
+{
+  "name": "wheres-god-at-work",
+  "version": "1.0.0",
+  "description": "A shared map of where God is at work",
+  "scripts": {
+    "db:init:local": "wrangler d1 execute wheres-god-at-work --local --file=schema.sql",
+    "dev": "wrangler pages dev --port 8788",
+    "db:init:remote": "wrangler d1 execute wheres-god-at-work --remote --file=schema.sql",
+    "deploy": "wrangler pages deploy"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "wrangler": "^4.175.0"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "leaflet.markercluster": "^1.5.3"
+  },
+  "private": true
+}

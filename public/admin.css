@@ -1,0 +1,67 @@
+/* Admin page, layered on style.css */
+body.admin { overflow: auto; }
+.top-actions { display: flex; gap: 8px; align-items: center; }
+.top-link {
+  color: var(--white); text-decoration: none; font-weight: 700; font-size: .9rem;
+  border: 2px solid var(--white); border-radius: 999px; padding: 6px 12px; background: transparent;
+}
+
+.login {
+  min-height: 100vh; display: grid; place-items: center;
+  padding: calc(var(--topbar-h) + 24px) 16px 24px;
+}
+.card {
+  width: min(380px, 100%); background: var(--white);
+  border: 2px solid var(--black); border-radius: 18px; padding: 22px;
+}
+.card h2 { font-size: 1.3rem; margin-bottom: 6px; }
+.card p { margin: 0 0 14px; color: var(--gray-3); }
+.card label { font-weight: 700; display: block; margin-bottom: 6px; }
+.card input {
+  width: 100%; height: 48px; padding: 0 14px; font-size: 16px;
+  border: 2px solid var(--black); border-radius: 12px;
+}
+.err { color: #b00020 !important; font-weight: 600; min-height: 1.2em; margin: 8px 0 !important; }
+
+.panel {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
+  display: grid; grid-template-rows: 42% minmax(0, 1fr);
+}
+.panel[hidden] { display: none; }
+#adminMap { background: var(--gray-1); border-bottom: 3px solid var(--black); }
+
+.list-wrap { overflow-y: auto; padding: 0 12px calc(16px + var(--safe-b)); }
+.list-head {
+  position: sticky; top: 0; z-index: 1; background: var(--white);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0 10px;
+}
+.list-head h2 { font-size: 1.1rem; }
+.list-head select {
+  height: 40px; border: 2px solid var(--black); border-radius: 10px; padding: 0 8px; font-size: 16px; background: var(--white);
+}
+
+.pin-list { list-style: none; margin: 0; padding: 0; }
+.pin-list li {
+  display: flex; align-items: center; gap: 12px; padding: 10px 4px;
+  border-bottom: 1px solid var(--gray-2);
+}
+.pin-list li.sel { background: #fff7d6; }
+.pin-list .e { font-size: 1.6rem; width: 34px; text-align: center; flex: none; }
+.pin-list .info { flex: 1; min-width: 0; }
+.pin-list .label { font-weight: 700; font-size: .95rem; }
+.pin-list .date { color: var(--gray-3); font-size: .82rem; }
+.pin-list .btn { height: 40px; padding: 0 12px; font-size: .9rem; }
+.pin-list .empty { justify-content: center; color: var(--gray-3); border: none; padding: 30px 0; }
+
+.btn.danger { background: #b00020; border-color: #b00020; color: var(--white); }
+.btn.small { height: 34px; padding: 0 12px; font-size: .85rem; }
+.popup-actions { margin-top: 8px; }
+
+@media (min-width: 820px) {
+  .panel { grid-template-rows: none; grid-template-columns: minmax(0, 1fr) 400px; }
+  #adminMap { border-bottom: none; border-right: 3px solid var(--black); }
+}
+.login[hidden] { display: none; }
+.pin-list li { gap: 8px; }
+.pin-list .btn { height: 38px; padding: 0 10px; font-size: .85rem; flex: none; }
