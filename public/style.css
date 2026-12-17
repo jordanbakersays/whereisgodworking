@@ -65,6 +65,8 @@ h1, h2 { margin: 0; }
   background: var(--gray-1);
 }
 .leaflet-container { font: inherit; }
+/* Free OpenStreetMap tiles, shown in black and white to match the church colors */
+.leaflet-tile-pane { filter: grayscale(1) contrast(1.05) brightness(1.03); }
 .leaflet-control-attribution { font-size: 10px; }
 
 .pin {

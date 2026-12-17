@@ -27,10 +27,9 @@
   const map = L.map("map", { zoomControl: false, worldCopyJump: true, maxZoom: 19 })
     .setView([CONFIG.home.lat, CONFIG.home.lng], CONFIG.home.zoom);
   L.control.zoom({ position: "topright" }).addTo(map);
-  if (!window.PREVIEW) L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+  if (!window.PREVIEW) L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
-    subdomains: "abcd",
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(map);
 
   const cluster = L.markerClusterGroup({
