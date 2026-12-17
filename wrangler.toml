@@ -6,4 +6,4 @@ pages_build_output_dir = "public"
 binding = "DB"
 database_name = "wheres-god-at-work"
 # Filled in when the database is created on Cloudflare (step 3: wrangler d1 create wheres-god-at-work)
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "c7d26631-011a-4d49-ac3c-42160e4e18da"
