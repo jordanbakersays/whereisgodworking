@@ -1,9 +1,0 @@
-name = "wheres-god-at-work"
-compatibility_date = "2026-12-01"
-pages_build_output_dir = "public"
-
-[[d1_databases]]
-binding = "DB"
-database_name = "wheres-god-at-work"
-# Filled in when the database is created on Cloudflare (step 3: wrangler d1 create wheres-god-at-work)
-database_id = "00000000-0000-0000-0000-000000000000"
